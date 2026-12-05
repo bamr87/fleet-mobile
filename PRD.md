@@ -11,6 +11,7 @@ The fleet console in your pocket: shared Kotlin logic for Android and iOS showin
 | Version | Date | Notes |
 | --- | --- | --- |
 | 0.1 | 2026-10-28 | Initial requirements and phased roadmap (repo foundation). |
+| 0.2 | 2026-12-05 | Planned FR7-FR10 from the fleet deep dive (bot runs, zer0-id sign-in, offline snapshot, deep links to GitHub). |
 
 
 ## 1.1 Missions
@@ -50,11 +51,15 @@ Phases are the build order: an agent picks the earliest unserved requirement fir
 
 - FR3: Ktor client fetching hub fleet data
 - FR4: Android app shell with a repo status list
+- FR9: Offline snapshot of the last good fleet data, with a visible freshness stamp ([#26](https://github.com/bamr87/fleet-mobile/issues/26))
+- FR10: Deep links from a repo row or notification to the PR or failing run on GitHub ([#27](https://github.com/bamr87/fleet-mobile/issues/27))
 
 ### 4.3 Phase 3 — Fleet integration
 
 - FR5: iOS target and Compose Multiplatform UI
 - FR6: Notifications for failing CI and review requests
+- FR7: Bot-run (AI lane) status view: each repo's declared lanes, switch state and last run ([#24](https://github.com/bamr87/fleet-mobile/issues/24))
+- FR8: Sign-in through zer0-id (OIDC, Authorization Code + PKCE) before any authenticated data ([#25](https://github.com/bamr87/fleet-mobile/issues/25))
 
 ### 4.4 Non-functional
 
@@ -76,7 +81,11 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | [FMOB-005](features/features.yml) | iOS target and Compose Multiplatform UI | planned | [`PRD.md`](PRD.md) | FR5 |
 | [FMOB-006](features/features.yml) | Notifications for failing CI and review requests | planned | [`PRD.md`](PRD.md) | FR6 |
 | [FMOB-007](features/features.yml) | Standard CI gate | shipped | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) | NFR1 |
-| [FMOB-008](features/features.yml) | Missions in constitution §1 | planned | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [FMOB-008](features/features.yml) | Missions in constitution §1 | shipped | [`docs/constitution.md`](docs/constitution.md) | §1.1 |
+| [FMOB-009](features/features.yml) | Bot-run (AI lane) status view | planned | [`PRD.md`](PRD.md) | FR7 |
+| [FMOB-010](features/features.yml) | Sign-in through zer0-id (OIDC) | planned | [`PRD.md`](PRD.md) | FR8 |
+| [FMOB-011](features/features.yml) | Offline snapshot and freshness stamp | planned | [`PRD.md`](PRD.md) | FR9 |
+| [FMOB-012](features/features.yml) | Deep links to the PR or failing run on GitHub | planned | [`PRD.md`](PRD.md) | FR10 |
 
 **Requirement → feature trace**
 
@@ -90,4 +99,8 @@ Every user-facing capability has a stable id in the feature catalog [`features/f
 | FR6 | FMOB-006 |
 | NFR1 | FMOB-007 |
 | §1.1 | FMOB-008 |
+| FR7 | FMOB-009 |
+| FR8 | FMOB-010 |
+| FR9 | FMOB-011 |
+| FR10 | FMOB-012 |
 <!-- features:end -->

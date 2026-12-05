@@ -79,8 +79,50 @@ features:
   - id: FMOB-008
     title: "Missions in constitution §1"
     description: "Three product missions under one direction statement, ratified through amendment 0002."
-    implemented: false
-    status: planned
+    implemented: true
+    status: shipped
     prd: ["§1.1"]
     surface: docs
-    docs: "docs/constitution.md"
+    link: docs/constitution.md
+    tags: [governance]
+    date: 2026-11-18
+  - id: FMOB-009
+    title: "Bot-run (AI lane) status view"
+    description: "Per-repo list of declared AI lanes (fleet.manifest.yml) with switch state, last run and conclusion. Read-only. Issue #24."
+    implemented: false
+    status: planned
+    prd: [FR7]
+    surface: ui
+    docs: PRD.md
+    tags: [phase-3, deep-dive]
+    date: 2026-12-05
+  - id: FMOB-010
+    title: "Sign-in through zer0-id (OIDC)"
+    description: "OIDC Authorization Code + PKCE against zer0-id, tokens in Keystore/Keychain only. Issue #25."
+    implemented: false
+    status: planned
+    prd: [FR8]
+    surface: ui
+    docs: PRD.md
+    tags: [phase-3, deep-dive]
+    date: 2026-12-05
+  - id: FMOB-011
+    title: "Offline snapshot and freshness stamp"
+    description: "Keeps the last good fleet snapshot on device and always shows when it was fetched; stale data never reads as all clear. Issue #26."
+    implemented: false
+    status: planned
+    prd: [FR9]
+    surface: ui
+    docs: PRD.md
+    tags: [phase-2, deep-dive]
+    date: 2026-12-05
+  - id: FMOB-012
+    title: "Deep links to the PR or failing run on GitHub"
+    description: "Each repo row and notification opens the right GitHub URL, in the GitHub app when installed. Issue #27."
+    implemented: false
+    status: planned
+    prd: [FR10]
+    surface: ui
+    docs: PRD.md
+    tags: [phase-2, deep-dive]
+    date: 2026-12-05
