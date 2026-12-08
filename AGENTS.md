@@ -13,8 +13,13 @@ Kotlin Multiplatform app to monitor the bamr87 fleet's bots, CI and PRs from a p
 
 ## Stack & commands
 
+Kotlin Multiplatform (Kotlin plugin version in `build.gradle.kts`), JVM target only so far. Needs JDK 17+ and a current Gradle on `PATH`; the repo ships no Gradle wrapper by fleet policy.
+
 ```bash
-gradle :shared:jvmTest
+gradle --no-daemon :shared:jvmTest                          # the CI build and tests
+gradle :shared:jvmTest --tests 'dev.bamr87.fleet.FleetStatusTest'   # one test class
+python3 tools/unwrap-prose.py --check                       # the markdown-oneline gate
+python3 <bamr87/bamr87>/tools/conformance.py check .        # the Universal Project Standard check (advisory here)
 ```
 
 ## Layout
@@ -24,7 +29,9 @@ gradle :shared:jvmTest
 - `PRD.md` — requirements (FRn/NFRn) and the phased roadmap
 - `.github/` — CI, the `@claude` handler, the `evolve` lane (off by default), issue forms
 - `.claude/agents/builder.md` — the role the evolve lane runs as
-- everything else — the kotlin, kotlin-multiplatform skeleton
+- `shared/` — the Kotlin Multiplatform module: `src/commonMain/kotlin/dev/bamr87/fleet/` (fleet status model) and `src/commonTest/` (its tests)
+- `fleet.manifest.yml` — this repo's AI lanes in the fleet `fleet/v1` vocabulary
+- `tools/` — vendored fleet helpers (`unwrap-prose.py`); copy from the hub, do not rewrite
 
 ## Conventions
 

@@ -4,7 +4,9 @@
 
 The fleet console in your pocket: shared Kotlin logic for Android and iOS showing bot runs, CI status and PRs waiting on review.
 
-**Status:** foundation (phase 1). Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
+**Status:** foundation. Phase 1 has shipped (FMOB-001 shared status model with JVM tests, FMOB-002 Gradle build in CI); phase 2, the Ktor client and the Android shell, is next. There is no app UI yet: the repo is the shared Kotlin module only. Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
+
+**What it is not:** a GitHub client. Reviewing a pull request or reading an Actions log stays in GitHub Mobile or the browser; this app is the cross-repo triage view that tells you which fleet repo needs you, then links out.
 
 ## Goals
 
