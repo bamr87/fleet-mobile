@@ -1,10 +1,10 @@
 # fleet-mobile
 
-> fleet-mobile's direction is to become the ultimate open home for all things mobile fleet operations: data, tools, resources and transparency, with a Kotlin Multiplatform console for bot runs, CI and PRs, for everyone ([constitution](docs/constitution.md) §1).
+> fleet-mobile's direction is to become the ultimate open home for all things mobile fleet operations: data, tools, resources and transparency, with a Kotlin Multiplatform console for bot runs, CI and PRs, for everyone.
 
 The fleet console in your pocket: shared Kotlin logic for Android and iOS showing bot runs, CI status and PRs waiting on review.
 
-**Status:** foundation. Phase 1 has shipped (FMOB-001 shared status model with JVM tests, FMOB-002 Gradle build in CI); phase 2, the Ktor client and the Android shell, is next. There is no app UI yet: the repo is the shared Kotlin module only. Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
+**Status:** experiment. Phase 1 has shipped (FR1 shared status model with JVM tests, FR2 Gradle build in CI); phase 2, the Ktor client and the Android shell, is next. There is no app UI yet: the repo is the shared Kotlin module only. Part of the [bamr87 fleet](https://github.com/bamr87/bamr87).
 
 **What it is not:** a GitHub client. Reviewing a pull request or reading an Actions log stays in GitHub Mobile or the browser; this app is the cross-repo triage view that tells you which fleet repo needs you, then links out.
 
@@ -45,7 +45,7 @@ gradle :shared:jvmTest --tests 'dev.bamr87.fleet.FleetStatusTest'
 
 ## How it grows
 
-The roadmap lives in [PRD.md](PRD.md) and [features/features.yml](features/features.yml) (ids `FMOB-NNN`, most `status: planned`). Work arrives as pull requests from the hub's evolution and fan-out loops, the `@claude` handler, or the local `evolve` lane (off until `EVOLVE_ENABLED=true`). A human merges every PR. Rules: [docs/constitution.md](docs/constitution.md) · agent guide: [AGENTS.md](AGENTS.md).
+The roadmap is the requirements list in [PRD.md](PRD.md), in build order. Work arrives as pull requests, from a person or the `@claude` handler, and a human merges each one. While the repo is at the fleet's `experiment` tier it carries the lite kit only (README, LICENSE, agent guide, CI and the `@claude` handler; hub constitution § 36.5); the governance and SDLC kits return when it ships to users. Agent guide: [AGENTS.md](AGENTS.md).
 
 ## License
 
